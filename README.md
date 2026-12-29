@@ -76,18 +76,20 @@ d:\JobTracker
 
 ### 1. Configure Backend Environment
 
-Edit `server/.env` and add your MongoDB Atlas connection string, a strong JWT secret, SMTP credentials for email verification, and Google OAuth credentials:
+Edit `server/.env` and add your MongoDB Atlas connection string, a strong JWT secret, an email provider for verification, and Google OAuth credentials:
 
 ```env
 PORT=5000
 MONGODB_URI=mongodb+srv://<username>:<password>@<cluster>.mongodb.net/careertrack?retryWrites=true&w=majority
 CLIENT_URL=http://localhost:5173
 JWT_SECRET=<long-random-secret>
+BREVO_API_KEY=<brevo-api-key>
+EMAIL_FROM=JobTrack <verified-sender@example.com>
+# SMTP fallback for hosts that permit outbound SMTP:
 SMTP_HOST=smtp.example.com
 SMTP_PORT=587
 SMTP_USER=<smtp-username>
 SMTP_PASS=<smtp-password>
-EMAIL_FROM=JobTrack <no-reply@example.com>
 GOOGLE_CLIENT_ID=<google-oauth-client-id>
 GOOGLE_CLIENT_SECRET=<google-oauth-client-secret>
 GOOGLE_REDIRECT_URI=http://localhost:5000/api/gmail/callback
@@ -101,7 +103,7 @@ CLOUDINARY_API_SECRET=
 
 > If Cloudinary keys are left blank, uploaded resume PDFs are stored locally under `server/uploads/resumes`.
 
-New accounts are created only after the user enters the one-time code sent to their email. Configure a working SMTP account before enabling registration. Verification codes expire after 10 minutes and allow up to 5 attempts.
+New accounts are created only after the user enters the one-time code sent to their email. Configure Brevo's HTTPS API key and a verified sender for Render Free, or SMTP credentials on a host that permits outbound SMTP. Verification codes expire after 10 minutes and allow up to 5 attempts.
 
 ### Gmail OAuth setup
 

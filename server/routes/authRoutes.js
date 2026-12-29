@@ -4,7 +4,7 @@ import express from 'express';
 import jwt from 'jsonwebtoken';
 import User from '../models/User.js';
 import EmailVerification from '../models/EmailVerification.js';
-import { getEmailTransport } from '../config/email.js';
+import { sendEmail } from '../config/email.js';
 import { requireAuth } from '../middleware/auth.js';
 
 const router = express.Router();
@@ -56,7 +56,6 @@ router.post('/register', async (req, res, next) => {
     }
     if (await User.exists({ email })) return res.status(409).json({ message: 'An account with this email already exists.' });
 
-    const { transport, from } = await getEmailTransport();
     const code = String(randomInt(0, 1_000_000)).padStart(6, '0');
     const verification = await EmailVerification.findOneAndUpdate(
       { email },
@@ -70,8 +69,7 @@ router.post('/register', async (req, res, next) => {
       { upsert: true, new: true, setDefaultsOnInsert: true }
     );
     try {
-      await transport.sendMail({
-        from,
+      await sendEmail({
         to: email,
         subject: 'Your JobTrack verification code',
         text: `Your JobTrack verification code is ${code}. It expires in 10 minutes.`,
