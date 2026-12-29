@@ -22,7 +22,10 @@ function AuthScreen({ onAuthenticate }) {
       if (mode === 'register') setMode('verify');
       if (result?.message) setError(result.message);
     } catch (err) {
-      setError(err?.response?.data?.message || 'Could not sign in. Please try again.');
+      const timeoutMessage = isRegister
+        ? 'Registration is taking longer than expected. The server may be waking up or the verification email may be delayed. Please wait and try again.'
+        : 'Sign-in is taking longer than expected. Please try again.';
+      setError(err?.response?.data?.message || (err?.code === 'ECONNABORTED' || err?.code === 'ETIMEDOUT' ? timeoutMessage : 'Could not sign in. Please try again.'));
     } finally {
       setSubmitting(false);
     }

@@ -42,7 +42,9 @@ export const healthApi = {
 };
 
 export const authApi = {
-  register: async (data) => (await apiClient.post('/auth/register', data)).data,
+  // Render's free web service can take about a minute to wake after inactivity.
+  // Registration also waits for SMTP to deliver the verification email.
+  register: async (data) => (await apiClient.post('/auth/register', data, { timeout: 120000 })).data,
   verifyEmail: async (data) => (await apiClient.post('/auth/verify-email', data)).data,
   login: async (data) => (await apiClient.post('/auth/login', data)).data,
   me: async () => (await apiClient.get('/auth/me')).data,
