@@ -12,7 +12,10 @@ const router = express.Router();
 const READ_SCOPE = 'https://www.googleapis.com/auth/gmail.readonly';
 
 function frontendRedirect(query) {
-  const target = new URL(process.env.CLIENT_URL || 'http://localhost:5173');
+  const primaryClientUrl = (process.env.CLIENT_URL || 'http://localhost:5173')
+    .split(',')[0]
+    .trim();
+  const target = new URL(primaryClientUrl);
   target.searchParams.set('gmail', query);
   return target.toString();
 }
